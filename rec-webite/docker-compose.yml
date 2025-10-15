@@ -1,0 +1,18 @@
+services:
+  tver-website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/blockedge-co/tver-website
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - CLOUDFLARE_SECRET_KEY=xxx
+      - NEXT_PUBLIC_TVER_TOKEN_ADDRESS=0xE930e25f64b93f9d696F2Fe67E9D6223a7B50174
+      - NEXT_PUBLIC_TVER_TOKEN_OPTIMISM_ADDRESS=0xF4fEfEe4730Cf174608766877911F8D33735f9D7
+      - NEXT_PUBLIC_BRIDGE_LOCK_ADDRESS=0x0291822d708D8925fb1FA2E7c52791285d7c5cF7
+      - NEXT_PUBLIC_RETIREMENT_CERT_NFT_ADDRESS=0x01f23D1524a1f98D3C174C39d3eE4F2bA5daF438
+      - NEXT_PUBLIC_TVER_RETIRED_TOKEN_ADDRESS=0xe77EfaB6f0a51b73D06b425Ef3C563350621330D
+    restart: unless-stopped
